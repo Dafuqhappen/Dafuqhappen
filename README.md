@@ -1,23 +1,31 @@
 ## Hi, I'm Max
 
 AI engineer. I build LLM products that talk to real users: chatbots, agents, MCP servers and the
-evals that keep them honest. Most of my work is in Python, with some TypeScript.
+evals that keep them honest. I measure every change before it ships. Most of my work is in Python,
+with some TypeScript.
 
 ### What I'm building now
 
 **LLM assistant for a medical call center** · private repo · in production since February 2026
 
-- A patient-facing bot in messengers and an assistant for call-center operators. Hard cases go to a
-  human operator (human-in-the-loop).
+- A patient-facing bot in messengers and an assistant for call-center operators, 1,600+ patients so
+  far. Hard cases go to a human operator (human-in-the-loop).
 - The model is self-hosted, so patient data never leaves the client's servers: Mistral Small 24B on
   Ollama, 4× RTX 4090. We started on Llama 3 and switched after comparing models on real queries and
   on speed (llama4, qwen 3.5, DeepSeek, Gemma4, GPT-OSS 20B).
 - "LLM as a selector": the model picks an ID from a closed list and code renders the facts, so it
   can't invent a price or an instruction.
 - Each turn goes through a 7-stage pipeline with 0–2 LLM calls, timeouts and a kill switch per layer.
-  Daily snapshots keep the bot answering when the upstream system is down.
-- A hermetic gate of 2,200+ tests (cut from 1 h to 4 min), counter-sweeps on live data, code review
-  by subagents.
+  Live p95 turn latency went from 15.9 to 12.4 s between releases. Daily snapshots keep the bot
+  answering when the upstream system is down.
+- Evals: all 1,600+ dialogs labeled by LLM agents and checked by hand. Error levels (dangerous, wrong,
+  acceptable) with a target of ~0 dangerous and under 2% wrong turns, measured on a frozen held-out
+  set of live dialogs, plus a drop-off metric for patients who leave silently after a bot error.
+- A replay toolkit that shows which model calls a change actually altered and re-runs them in three
+  input orders. It showed that a question over a long list depends on order (shuffling the same rows
+  changed a third of answers) while a narrow question about one item holds, so prompts moved to
+  narrow questions.
+- A hermetic gate of 3,000+ tests, counter-sweeps on live data, code review by subagents.
 - Python, asyncio, PostgreSQL, Meilisearch, Docker, Telegram Bot API
 
 ### Public projects
