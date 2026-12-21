@@ -8,7 +8,7 @@ with some TypeScript.
 
 **LLM assistant for a medical call center** · private repo · in production since February 2026
 
-- A patient-facing bot in messengers and an assistant for call-center operators, 1,600+ patients so
+- A patient-facing bot in messengers and an assistant for call-center operators, 1,600+ patient dialogs so
   far. Hard cases go to a human operator (human-in-the-loop).
 - The model is self-hosted, so patient data never leaves the client's servers: Mistral Small 24B on
   Ollama, 4× RTX 4090. We started on Llama 3 and switched after comparing models on real queries and
@@ -20,7 +20,7 @@ with some TypeScript.
   answering when the upstream system is down.
 - Evals: all 1,600+ dialogs labeled by LLM agents and checked by hand. Error levels (dangerous, wrong,
   acceptable) with a target of ~0 dangerous and under 2% wrong turns, measured on a frozen held-out
-  set of live dialogs, plus a drop-off metric for patients who leave silently after a bot error.
+  set of live dialogs. The labeling showed patients leaving silently after a bot error, which no metric had caught.
 - A replay toolkit that shows which model calls a change actually altered and re-runs them in three
   input orders. It showed that a question over a long list depends on order (shuffling the same rows
   changed a third of answers) while a narrow question about one item holds, so prompts moved to
